@@ -13,7 +13,11 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b2e 100%);
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.95) 0%, rgba(26, 31, 58, 0.95) 50%, rgba(45, 27, 46, 0.95) 100%),
+                        url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Warwick_0.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: #e0e0e0;
             min-height: 100vh;
             overflow-x: hidden;
@@ -28,10 +32,11 @@
         header {
             text-align: center;
             padding: 40px 20px;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.7);
             border-bottom: 3px solid #8b2e2e;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(5px);
         }
 
         header::before {
@@ -73,6 +78,25 @@
             text-align: center;
             padding: 40px 20px;
             margin: 30px 0;
+            position: relative;
+        }
+
+        .warwick-hero-img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #8b2e2e;
+            box-shadow: 0 0 40px rgba(139, 46, 46, 0.8),
+                        0 0 80px rgba(255, 68, 68, 0.4);
+            margin: 30px auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .warwick-hero-img:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 0 60px rgba(139, 46, 46, 1),
+                        0 0 100px rgba(255, 68, 68, 0.6);
         }
 
         .hero-title {
@@ -83,12 +107,13 @@
         }
 
         .debate-box {
-            background: rgba(30, 30, 50, 0.8);
+            background: rgba(30, 30, 50, 0.95);
             border: 2px solid #8b2e2e;
             border-radius: 10px;
             padding: 30px;
             margin: 20px 0;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
         }
 
         .debate-options {
@@ -122,11 +147,12 @@
         }
 
         .quote-section {
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
             border-left: 4px solid #9d7bd8;
             padding: 20px;
             margin: 30px 0;
             border-radius: 5px;
+            backdrop-filter: blur(10px);
         }
 
         .quote {
@@ -191,8 +217,9 @@
             text-align: center;
             padding: 40px;
             margin-top: 50px;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
             border-top: 2px solid #8b2e2e;
+            backdrop-filter: blur(10px);
         }
 
         .cta-button {
@@ -229,13 +256,16 @@
 
     <header>
         <h1>🐺 WARWICK 🐺</h1>
-        <div class="subtitle">www.warwickchemicalwerewolforfurrydad.com - Coming Soon...</div>
+        <div class="subtitle">www.warwickchemicalwerewolforfurrydad.com</div>
     </header>
 
     <div class="container">
         <div class="hero">
             <h2 class="hero-title">Den Ultimata Sanningen Avslöjas</h2>
-            <p style="font-size: 1.2em; color: #d0d0d0; max-width: 800px; margin: 0 auto;">
+            <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Warwick_0.jpg" 
+                 alt="Warwick - The Uncaged Wrath of Zaun" 
+                 class="warwick-hero-img">
+            <p style="font-size: 1.2em; color: #d0d0d0; max-width: 800px; margin: 20px auto;">
                 Efter många timmar av djuplodande lore-forskning och att ha sett Arcane en gång, 
                 presenterar vi nu den definitiva analysen av vem eller vad Warwick egentligen är.
             </p>
@@ -341,7 +371,7 @@
                 resultText.textContent = '⚗️ Rätt svar! Warwick är en kemisk varulv!';
                 resultText.style.color = '#4ecca3';
             } else {
-                resultText.textContent = '❌ Fel! Det är många som tror det men jag vet vad jag pratar om oftast - ToerdWick';
+                resultText.textContent = '❌ Fel! Det är många som tror det men jag vet vad jag pratar om oftast';
                 resultText.style.color = '#ff6b6b';
             }
             
