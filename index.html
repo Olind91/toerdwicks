@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warwick: Chemical Werewolf or Furry Dad?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 3px solid #8b2e2e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 46, 46, 0.3), transparent);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 68, 68, 0.8),
+                         0 0 40px rgba(139, 46, 46, 0.6);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #9d7bd8;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            margin: 30px 0;
+        }
+
+        .hero-title {
+            font-size: 2.5em;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .debate-box {
+            background: rgba(30, 30, 50, 0.8);
+            border: 2px solid #8b2e2e;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .debate-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .option-card {
+            background: linear-gradient(135deg, rgba(139, 46, 46, 0.3), rgba(74, 20, 74, 0.3));
+            border: 2px solid #9d7bd8;
+            border-radius: 10px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(157, 123, 216, 0.4);
+            border-color: #ff6b6b;
+        }
+
+        .option-card h3 {
+            font-size: 1.8em;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .quote-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #9d7bd8;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .quote {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin: 15px 0;
+        }
+
+        .quote-author {
+            color: #9d7bd8;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .facts-section {
+            background: linear-gradient(135deg, rgba(139, 46, 46, 0.2), rgba(30, 30, 50, 0.9));
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #8b2e2e;
+        }
+
+        .facts-section h2 {
+            color: #ff6b6b;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .fact-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9d7bd8;
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            background: rgba(139, 46, 46, 0.3);
+            transform: translateX(10px);
+        }
+
+        .blood-drip {
+            position: fixed;
+            width: 2px;
+            height: 0;
+            background: linear-gradient(to bottom, transparent, #8b2e2e, #ff4444);
+            animation: drip 3s ease-in infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes drip {
+            0% { height: 0; top: 0; }
+            50% { height: 100px; }
+            100% { height: 100px; top: 100vh; opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 2px solid #8b2e2e;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #8b2e2e, #ff4444);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 20px 10px;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 68, 68, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .debate-options { grid-template-columns: 1fr; }
+            .hero-title { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blood-drip" style="left: 10%;"></div>
+    <div class="blood-drip" style="left: 30%; animation-delay: 1s;"></div>
+    <div class="blood-drip" style="left: 60%; animation-delay: 2s;"></div>
+    <div class="blood-drip" style="left: 85%; animation-delay: 0.5s;"></div>
+
+    <header>
+        <h1>🐺 WARWICK 🐺</h1>
+        <div class="subtitle">www.warwickchemicalwerewolforfurrydad.com - Coming Soon...</div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2 class="hero-title">Den Ultimata Sanningen Avslöjas</h2>
+            <p style="font-size: 1.2em; color: #d0d0d0; max-width: 800px; margin: 0 auto;">
+                Efter många timmar av djuplodande lore-forskning och att ha sett Arcane en gång, 
+                presenterar vi nu den definitiva analysen av vem eller vad Warwick egentligen är.
+            </p>
+        </div>
+
+        <div class="debate-box">
+            <h2 style="text-align: center; color: #9d7bd8; font-size: 2.2em; margin-bottom: 30px;">
+                Den Stora Debatten
+            </h2>
+            
+            <div class="debate-options">
+                <div class="option-card" onclick="showResult('chemical')">
+                    <h3>⚗️ Chemical Werewolf</h3>
+                    <p>En typ av kemisk varulv som är därför han är cool och stark och också en varg</p>
+                </div>
+                
+                <div class="option-card" onclick="showResult('dad')">
+                    <h3>👨‍👧‍👧 Furry Dad</h3>
+                    <p>Vi och Jinx pappa som cosplayar en varg</p>
+                </div>
+            </div>
+
+            <div id="result" style="display: none; text-align: center; margin-top: 30px; padding: 20px; background: rgba(139, 46, 46, 0.3); border-radius: 10px;">
+                <h3 style="color: #ff6b6b; font-size: 1.8em;" id="resultText"></h3>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <h2 style="color: #ff6b6b; margin-bottom: 20px;">📜 Expertutlåtanden</h2>
+            
+            <div class="quote">
+                "det är många som tror det men jag har spenderat många timmar med att gå till botten med loren 
+                så jag vet vad jag pratar om oftast"
+            </div>
+            <div class="quote-author">- Barba-Turid, Lore Expert</div>
+
+            <div class="quote">
+                "det är mestadels egna slutsatser som jag har hittat på själv utifrån att ha sett arcane en gång"
+            </div>
+            <div class="quote-author">- Barba-Turid, Forskningsmetodik</div>
+
+            <div class="quote">
+                "Tack Axel! Du gör under för vårt samhälle!"
+            </div>
+            <div class="quote-author">- underbar, Beundrare</div>
+        </div>
+
+        <div class="facts-section">
+            <h2>🔬 Vetenskapliga Fakta™</h2>
+            
+            <div class="fact-item">
+                <strong>Faktum #1:</strong> Warwick känns cool och är rätt så lätt att lära sig
+            </div>
+            
+            <div class="fact-item">
+                <strong>Faktum #2:</strong> Han är en typ av kemisk varulv, det är därför han är cool och stark
+            </div>
+            
+            <div class="fact-item">
+                <strong>Faktum #3:</strong> Det är också en varg (viktigt att notera)
+            </div>
+            
+            <div class="fact-item">
+                <strong>Faktum #4:</strong> All denna information kommer från att ha sett Arcane en gång
+            </div>
+            
+            <div class="fact-item">
+                <strong>Faktum #5:</strong> Barba-Turid håller på med denna hemsida för att sammanställa 
+                all information för världens beskådan
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 50px 0;">
+            <h2 style="color: #9d7bd8; font-size: 2.5em; margin-bottom: 20px;">
+                🎓 Forskningsstöd Välkomnas
+            </h2>
+            <p style="font-size: 1.2em; color: #d0d0d0; max-width: 700px; margin: 0 auto 30px;">
+                "tack för ert stöd pågar det är det som driver mig framåt i min jakt på kunskap"
+            </p>
+            <button class="cta-button" onclick="support()">Stöd Forskningen</button>
+            <button class="cta-button" onclick="subscribe()">Prenumerera på Lore-Updates</button>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.1em; margin-bottom: 10px;">
+            En sammanställning av Barba-Turids djuplodande lore-forskning
+        </p>
+        <p style="color: #9d7bd8; font-style: italic;">
+            Baserat på att ha sett Arcane en gång och egna slutsatser
+        </p>
+        <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.7;">
+            🐺 Warwick is not Vi and Jinx's dad... or is he? 🐺
+        </p>
+    </footer>
+
+    <script>
+        function showResult(choice) {
+            const resultDiv = document.getElementById('result');
+            const resultText = document.getElementById('resultText');
+            
+            if (choice === 'chemical') {
+                resultText.textContent = '⚗️ Rätt svar! Warwick är en kemisk varulv!';
+                resultText.style.color = '#4ecca3';
+            } else {
+                resultText.textContent = '❌ Fel! Det är många som tror det men jag vet vad jag pratar om oftast - ToerdWick';
+                resultText.style.color = '#ff6b6b';
+            }
+            
+            resultDiv.style.display = 'block';
+            
+            // Skapa konfetti-effekt
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = '🐺';
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = '2em';
+                confetti.style.opacity = '0.7';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear`;
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        function support() {
+            alert('🐺 Tack för ditt stöd! Det driver Barba-Turid framåt i jakten på kunskap!');
+        }
+
+        function subscribe() {
+            alert('📧 Du är nu prenumerant på Warwick Lore Updates™!\n\nNästa uppdatering: Efter att ha sett Arcane en andra gång');
+        }
+
+        // Lägg till CSS för konfetti-animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    top: 100vh;
+                    transform: rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Spela ett ljud när sidan laddas (ta bort om det blir irriterande)
+        window.addEventListener('load', () => {
+            console.log('🐺 AWOOOOO! Warwick-sidan har laddats!');
+        });
+    </script>
+</body>
+</html>
